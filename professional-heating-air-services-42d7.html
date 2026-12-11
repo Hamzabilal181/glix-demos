@@ -46,7 +46,7 @@
       <h1>Furnace or AC trouble in Arvada? We pick up, day or night.</h1>
       <p>Professional Heating &amp; Air Services serves Arvada and nearby. Call, talk to our receptionist below, or book online any time.</p>
       <button class="talk" id="talkBtn" type="button">Talk to the Professional Heating &amp; Air Services receptionist now</button>
-      <p style="font-size:14px;margin-top:10px">Uses your microphone. Ask it to book a visit, or tell it you have an emergency.</p>
+      <p id="callNote" style="font-size:14px;margin-top:10px">Uses your microphone. Ask it to book a visit, or tell it you have an emergency.</p>
     </div>
     <div class="card">
       <h3>Book a visit online</h3>
@@ -97,6 +97,15 @@
         assistantOverrides: { variableValues: VARS },
         config: { position: "bottom-right", idle: { title: "Talk to our receptionist", subtitle: "Demo for Professional Heating &amp; Air Services" } }
       });
+      if (vapi && vapi.on) {
+        vapi.on("error", function (e) {
+          var info = "";
+          try { info = "status " + (e && e.status) + " " + JSON.stringify((e && (e.error || e.data)) || e); } catch (x) { info = String(e); }
+          console.log("[vapi-error] " + info);
+          var n = document.getElementById("callNote");
+          if (n) { n.textContent = "The call could not start just now. Please try again in a minute."; }
+        });
+      }
       document.getElementById("talkBtn").onclick = function () {
         var b = document.querySelector("#vapi-support-btn, .vapi-btn");
         if (b) { b.click(); } else { alert("Use the call button at the bottom right."); }
