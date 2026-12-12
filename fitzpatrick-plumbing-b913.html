@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fitzpatrick Plumbing | Demo prepared by GlixLogic</title>
+<style>
+  :root { --ink:#14213d; --muted:#5b6475; --accent:#d62828; --bg:#f6f7fb; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  .demo-bar { background:#111; color:#fff; font-size:14px; padding:10px 16px; text-align:center; }
+  .demo-bar b { color:#ffd166; }
+  header { background:var(--card); border-bottom:1px solid #e4e7ef; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  .top { display:flex; align-items:center; justify-content:space-between; height:68px; }
+  .logo { font-weight:800; font-size:20px; }
+  .call { background:var(--accent); color:#fff; padding:10px 16px; border-radius:8px; text-decoration:none; font-weight:700; white-space:nowrap; }
+  .hero { padding:56px 0 40px; display:grid; grid-template-columns: 1.2fr 1fr; gap:32px; align-items:center; }
+  .hero h1 { font-size:40px; line-height:1.15; margin:0 0 12px; }
+  .hero p { color:var(--muted); font-size:18px; margin:0 0 20px; }
+  .pill { display:inline-block; background:#e8f7ee; color:#11743b; border-radius:999px; padding:4px 12px; font-size:14px; font-weight:600; margin-bottom:14px; }
+  .card { background:var(--card); border:1px solid #e4e7ef; border-radius:14px; padding:22px; box-shadow:0 6px 24px rgba(20,33,61,.06); }
+  .card h3 { margin:0 0 6px; }
+  label { display:block; font-size:14px; font-weight:600; margin:10px 0 4px; }
+  input, select, textarea { width:100%; padding:10px; border:1px solid #cfd5e3; border-radius:8px; font:inherit; }
+  #bookForm button, button.talk { margin-top:14px; width:100%; background:var(--accent); color:#fff; border:0; padding:12px; border-radius:8px; font-weight:700; font-size:16px; cursor:pointer; }
+  button.talk { background:var(--ink); }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding:8px 0 40px; }
+  .grid3 .card p { color:var(--muted); margin:0; }
+  .how { padding:0 0 48px; }
+  .how ol { color:var(--muted); }
+  footer { color:var(--muted); font-size:13px; padding:24px 0 40px; text-align:center; }
+  #ok { display:none; color:#11743b; font-weight:600; margin-top:10px; }
+  @media (max-width:800px) { .hero { grid-template-columns:1fr; padding-top:32px; } .hero h1 { font-size:30px; } .grid3 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo prepared for <b>Fitzpatrick Plumbing</b> by GlixLogic. This is a preview, not your live website. Try the receptionist button below.</div>
+<header><div class="wrap top"><div class="logo">Fitzpatrick Plumbing</div><a class="call" href="tel:9133868210">Call (913) 386-8210</a></div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="pill">Answering 24/7 in Overland Park</span>
+      <h1>Burst pipe or no hot water in Overland Park? We pick up, day or night.</h1>
+      <p>Fitzpatrick Plumbing serves Overland Park and nearby. Call, talk to our receptionist below, or book online any time.</p>
+      <button class="talk" id="talkBtn" type="button">Talk to the Fitzpatrick Plumbing receptionist now</button>
+      <p id="callNote" style="font-size:14px;margin-top:10px">Uses your microphone. Ask it to book a visit, or tell it you have an emergency.</p>
+    </div>
+    <div class="card">
+      <h3>Book a visit online</h3>
+      <p style="color:var(--muted);margin:0 0 6px">Pick a time and we'll confirm by text.</p>
+      <form id="bookForm" onsubmit="event.preventDefault();document.getElementById('ok').style.display='block';">
+        <label>Name</label><input required placeholder="Jane Smith">
+        <label>Phone</label><input required placeholder="(555) 555-0100">
+        <label>What do you need?</label>
+        <select><option>Leak or burst pipe</option><option>Clogged drain</option><option>Water heater / no hot water</option><option>Sewer or main line</option><option>Estimate or something else</option></select>
+        <label>Preferred time</label>
+        <select><option>Tomorrow 8 to 12</option><option>Tomorrow 12 to 5</option><option>Next available</option></select>
+        <button type="submit">Request this time</button>
+        <div id="ok">Demo only: in the live version this lands in your calendar and texts you.</div>
+      </form>
+    </div>
+  </section>
+
+  <section class="grid3">
+    <div class="card"><h3>Every call answered</h3><p>Nights, weekends and while your techs are on a roof. No more callers giving up at voicemail.</p></div>
+    <div class="card"><h3>Emergencies flagged</h3><p>A burst pipe at midnight gets marked urgent and sent to your on-call tech in seconds.</p></div>
+    <div class="card"><h3>Jobs booked for you</h3><p>Name, address, problem and a time window, sent to your phone after every call.</p></div>
+  </section>
+
+  <section class="how card">
+    <h3>What this demo shows Fitzpatrick Plumbing</h3>
+    <ol>
+      <li>The receptionist above answers as Fitzpatrick Plumbing, using your services and service area.</li>
+      <li>The booking form shows how customers could request a slot from your site at 11 PM.</li>
+      <li>In the live version, every call summary is texted to you and the job lands in your calendar or ServiceTitan, Housecall Pro or Jobber.</li>
+    </ol>
+  </section>
+</main>
+<footer>Preview built by GlixLogic for Fitzpatrick Plumbing. Not affiliated with or published by Fitzpatrick Plumbing. Nothing entered here is sent to them.</footer>
+
+<script src="/vapi-key.js"></script>
+<script>
+  var VAPI_PUBLIC_KEY = window.VAPI_PUBLIC_KEY || "CHANGE_ME_VAPI_PUBLIC_KEY";
+  var ASSISTANT_ID = "9dbebcaa-6f52-4056-8bbf-0ba20a9ac372";
+  var VARS = {"business_name": "Fitzpatrick Plumbing", "niche_label": "plumbing", "city": "Overland Park", "state": "KS", "services": "leak and burst pipe repair, drain cleaning, water heater repair and replacement, tankless water heaters, sewer lines, fixtures and repiping", "service_area": "Overland Park and the greater Kansas City area", "hours": "Monday to Friday, 8 AM to 5 PM", "emergency_policy": "\"we do not offer 24/7 on-call service\"; emergencies prioritized during normal business hours", "phone": "(913) 386-8210", "callback_minutes": "15", "availability_hint": "tomorrow morning, tomorrow afternoon or the next morning", "agency_name": "GlixLogic"};
+  (function (d, t) {
+    var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
+    g.src = "https://cdn.jsdelivr.net/gh/VapiAI/html-script-tag@latest/dist/assets/index.js";
+    g.defer = true; g.async = true; s.parentNode.insertBefore(g, s);
+    g.onload = function () {
+      var vapi = window.vapiSDK.run({
+        apiKey: VAPI_PUBLIC_KEY,
+        assistant: ASSISTANT_ID,
+        assistantOverrides: { variableValues: VARS },
+        config: { position: "bottom-right", idle: { title: "Talk to our receptionist", subtitle: "Demo for Fitzpatrick Plumbing" } }
+      });
+      if (vapi && vapi.on) {
+        vapi.on("error", function (e) {
+          var info = "";
+          try { info = "status " + (e && e.status) + " " + JSON.stringify((e && (e.error || e.data)) || e); } catch (x) { info = String(e); }
+          console.log("[vapi-error] " + info);
+          var n = document.getElementById("callNote");
+          if (n) { n.textContent = "The call could not start just now. Please try again in a minute."; }
+        });
+      }
+      document.getElementById("talkBtn").onclick = function () {
+        var b = document.querySelector("#vapi-support-btn, .vapi-btn");
+        if (b) { b.click(); } else { alert("Use the call button at the bottom right."); }
+      };
+    };
+  })(document, "script");
+</script>
+</body>
+</html>
