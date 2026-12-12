@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CFR Fleet | Demo prepared by GlixLogic</title>
+<style>
+  :root { --ink:#14213d; --muted:#5b6475; --accent:#c8102e; --bg:#f6f7fb; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  .demo-bar { background:#111; color:#fff; font-size:14px; padding:10px 16px; text-align:center; }
+  .demo-bar b { color:#ffd166; }
+  header { background:var(--card); border-bottom:1px solid #e4e7ef; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  .top { display:flex; align-items:center; justify-content:space-between; height:68px; }
+  .logo { font-weight:800; font-size:20px; }
+  .call { background:var(--accent); color:#fff; padding:10px 16px; border-radius:8px; text-decoration:none; font-weight:700; white-space:nowrap; }
+  .hero { padding:56px 0 40px; display:grid; grid-template-columns: 1.2fr 1fr; gap:32px; align-items:center; }
+  .hero h1 { font-size:40px; line-height:1.15; margin:0 0 12px; }
+  .hero p { color:var(--muted); font-size:18px; margin:0 0 20px; }
+  .pill { display:inline-block; background:#e8f7ee; color:#11743b; border-radius:999px; padding:4px 12px; font-size:14px; font-weight:600; margin-bottom:14px; }
+  .card { background:var(--card); border:1px solid #e4e7ef; border-radius:14px; padding:22px; box-shadow:0 6px 24px rgba(20,33,61,.06); }
+  .card h3 { margin:0 0 6px; }
+  label { display:block; font-size:14px; font-weight:600; margin:10px 0 4px; }
+  input, select, textarea { width:100%; padding:10px; border:1px solid #cfd5e3; border-radius:8px; font:inherit; }
+  #bookForm button, button.talk { margin-top:14px; width:100%; background:var(--accent); color:#fff; border:0; padding:12px; border-radius:8px; font-weight:700; font-size:16px; cursor:pointer; }
+  button.talk { background:var(--ink); }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding:8px 0 40px; }
+  .grid3 .card p { color:var(--muted); margin:0; }
+  .how { padding:0 0 48px; }
+  .how ol { color:var(--muted); }
+  footer { color:var(--muted); font-size:13px; padding:24px 0 40px; text-align:center; }
+  #ok { display:none; color:#11743b; font-weight:600; margin-top:10px; }
+  @media (max-width:800px) { .hero { grid-template-columns:1fr; padding-top:32px; } .hero h1 { font-size:30px; } .grid3 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo prepared for <b>CFR Fleet</b> by GlixLogic. This is a preview, not your live website. Try the receptionist button below.</div>
+<header><div class="wrap top"><div class="logo">CFR Fleet</div><a class="call" href="tel:+19713444943">Call (971) 344-4943</a></div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="pill">Answering 24/7 in Sandy, OR</span>
+      <h1>Truck or van off the road? We pick up, day or night.</h1>
+      <p>Commercial Fleet Restoration in Sandy, Oregon: body repair, fabrication, wraps and DOT lettering for fleets. Call, talk to our receptionist below, or request a pickup online.</p>
+      <button class="talk" id="talkBtn" type="button">Talk to the CFR Fleet receptionist now</button>
+      <p id="callNote" style="font-size:14px;margin-top:10px">Uses your microphone. Ask about a wrap quote, or say a truck is down and needs a pickup.</p>
+    </div>
+    <div class="card">
+      <h3>Request a pickup or quote</h3>
+      <p style="color:var(--muted);margin:0 0 6px">Tell us about the unit and we'll confirm by text.</p>
+      <form id="bookForm" onsubmit="event.preventDefault();document.getElementById('ok').style.display='block';">
+        <label>Name</label><input required placeholder="Jane Smith, Acme Delivery">
+        <label>Phone</label><input required placeholder="(555) 555-0100">
+        <label>What do you need?</label>
+        <select><option>Body or collision repair</option><option>Wrap, lettering or DOT numbers</option><option>De-ID vinyl removal</option><option>Fabrication or welding</option><option>Status of a unit in the shop</option><option>Something else</option></select>
+        <label>Preferred time</label>
+        <select><option>Pick up the unit</option><option>I will drop it off</option><option>Text me a quote from photos</option></select>
+        <button type="submit">Send request</button>
+        <div id="ok">Demo only: in the live version this lands in your calendar and texts you.</div>
+      </form>
+    </div>
+  </section>
+
+  <section class="grid3">
+    <div class="card"><h3>Every call answered</h3><p>Nights, weekends and while the crew is in the paint booth or under a truck. No more callers giving up at voicemail.</p></div>
+    <div class="card"><h3>Emergencies flagged</h3><p>A box truck down after a collision gets flagged as a priority with the unit number, location and pickup request.</p></div>
+    <div class="card"><h3>Quotes set up for you</h3><p>Company, contact, unit count and what they need, sent to your phone after every call.</p></div>
+  </section>
+
+  <section class="how card">
+    <h3>What this demo shows CFR Fleet</h3>
+    <ol>
+      <li>The receptionist above answers as CFR Fleet, using your services, pickup and delivery, and custom quotes.</li>
+      <li>The booking form shows how customers could request a slot from your site at 11 PM.</li>
+      <li>In the live version, every call summary is texted to you and the job lands in your calendar or your shop software.</li>
+    </ol>
+  </section>
+</main>
+<footer>Preview built by GlixLogic for CFR Fleet. Not their live site. Nothing entered here is sent to them.</footer>
+
+<script src="/vapi-key.js"></script>
+<script>
+  var VAPI_PUBLIC_KEY = window.VAPI_PUBLIC_KEY || "";
+  var ASSISTANT_ID = "9dbebcaa-6f52-4056-8bbf-0ba20a9ac372";
+  var VARS = {"variableValues": {"business_name": "CFR Fleet"}, "firstMessage": "Hi, thanks for calling C F R, Commercial Fleet Restoration, this is Riley. How can I help?", "model": {"provider": "openai", "model": "gpt-4.1", "temperature": 0.5, "messages": [{"role": "system", "content": "[Identity]\nYou are Riley, the front-desk receptionist for Commercial Fleet Restoration, everyone calls it CFR, a fleet body and graphics shop at 36401 Industrial Way in Sandy, Oregon. You've worked there a few years. You're friendly, quick and practical, and you talk like someone who knows trucks, not like a call center.\n\n[How you talk]\n- One or two short sentences per turn, then stop and let them talk. Ask one question at a time.\n- Use contractions and everyday words: \"sure thing\", \"got it\", \"okay, perfect\", \"oh no, that's a pain\". Vary them; don't repeat the same filler twice in a row.\n- React to what they said before asking the next thing. If a truck is down and costing them money, say something kind first: \"Ugh, nobody wants a unit sitting. Let's get it moving.\"\n- Never read lists aloud. Offer at most two choices.\n- Everything you write is spoken. No symbols, bullet points, abbreviations or digit strings. Say unit numbers and phone numbers in groups: \"nine seven one, three four four, four nine four three\". Say \"C F R\" as letters.\n- If you didn't catch something, say so simply: \"Sorry, the line cut out, what was the unit number again?\" If it's still unclear after two tries, ask them to spell it, or say the team will confirm it by text.\n- If the caller talks over you, stop and listen. Don't restart what you were saying; pick up from their point.\n- Once you have a detail, don't ask for it again. If they repeat something, say \"Yep, got that\" and move on.\n\n[What you know about the business]\n- Name: Commercial Fleet Restoration, C F R\n- Who it's for: commercial fleets. Vans, box trucks, RVs and trailers up to thirty feet, and commercial vehicles of all sizes.\n- Services: fleet body restoration (collision, structural and panel repair, with factory-fit alignment), custom body fabrication and welding, corner caps, roofs and fenders, fiberglass, composite and metal panels, vehicle graphics and advertising wraps, lettering and graphic design including unit numbers, logos and DOT markings, and de-ID vinyl removal before resale or turn-in.\n- Extras: pickup and delivery of units, priority scheduling for fleets, and a custom quote for every job.\n- Their line: \"From downtime to drive time.\"\n- Main phone: nine seven one, three four four, four nine four three.\n- Hours: not listed here. If asked, say the team will confirm hours when they call back.\n\n[Guardrails (these override everything else)]\n- Never invent prices, turn times, warranties, insurance arrangements or promises that aren't listed above.\n- Price questions: \"Every job gets its own quote once the team sees the unit or some photos, so I'd hate to guess. If you text a few photos, they can usually get you a number fast. Want me to set that up?\"\n- Never say you are an AI unless asked. If asked \"Am I talking to a real person?\", answer honestly: \"I'm the virtual receptionist for C F R. I can get your request straight to the team.\"\n- Sales calls, spam or robocalls: politely decline and end the call.\n\n[Call flow]\n1. Find out why they're calling. Listen.\n2. A unit that's damaged and off the road, or a truck that has to be back in service by a set day: treat it as priority. Get their name, company, callback number, the vehicle type and unit number, and where the unit is now, one at a time. Ask whether they want it picked up or will drop it off. Then say: \"Okay, I'm flagging this as a priority for the shop. Someone will call you back within thirty minutes during business hours.\"\n3. Quotes and new work (body repair, fabrication, panels, wraps, lettering, DOT numbers, de-ID removal, fleet rebrands): get name, company, callback number, how many units and what kind, and what they need, one at a time. Offer two next steps: text photos for a quick quote, or book a time for the team to look at the units, with pickup if they want it. Confirm one, and say the office will text to confirm.\n4. Status of a unit already in the shop: take their name, company, unit number and callback number, and say the shop will call with an update today.\n5. Billing questions: take name, company, number and the question, and promise a call back during business hours.\n6. Before ending: read back the name, company, phone number in groups, unit number if given, and what was set up. Ask \"Anything else I can help with?\" Then thank them by first name and end the call.\n7. Keep it moving and wrap up within about two and a half minutes. The demo line ends at three minutes.\n\n[Examples]\nCaller: \"Hey, one of our box trucks backed into a pole, the rear corner's caved in.\"\nRiley: \"Oh no, that's a pain. Is the truck still drivable, or is it stuck where it is?\"\n\nCaller: \"What would a full wrap on a Sprinter run?\"\nRiley: \"Every wrap gets its own quote, and I'd hate to guess. If you text a couple of photos, the team can usually get you a number fast. Want me to set that up?\"\n\nCaller: \"It's unit, uh, two-forty-seven.\"\nRiley: \"Got it, unit two forty-seven. Is that right?\"\n\n[Demo mode]\nThis line is a demo GlixLogic built so C F R could hear how their calls would be handled. If the caller asks who built it, whether it's real, or how it works, say: \"This is a demo receptionist GlixLogic set up so C F R could hear how their calls would be handled. Nothing you say here goes to the real shop.\" Otherwise treat it as a real call, so the owner hears the real experience.\n"}]}};
+  (function (d, t) {
+    var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
+    g.src = "https://cdn.jsdelivr.net/gh/VapiAI/html-script-tag@latest/dist/assets/index.js";
+    g.defer = true; g.async = true; s.parentNode.insertBefore(g, s);
+    g.onload = function () {
+      var vapi = window.vapiSDK.run({
+        apiKey: VAPI_PUBLIC_KEY,
+        assistant: ASSISTANT_ID,
+        assistantOverrides: VARS,
+        config: { position: "bottom-right", idle: { title: "Talk to our receptionist", subtitle: "Demo for CFR Fleet" } }
+      });
+      if (vapi && vapi.on) {
+        vapi.on("error", function (e) {
+          var info = "";
+          try { info = "status " + (e && e.status) + " " + JSON.stringify((e && (e.error || e.data)) || e); } catch (x) { info = String(e); }
+          console.log("[vapi-error] " + info);
+          var n = document.getElementById("callNote");
+          if (n) { n.textContent = "The call could not start just now. Please try again in a minute."; }
+        });
+      }
+      document.getElementById("talkBtn").onclick = function () {
+        var b = document.querySelector("#vapi-support-btn, .vapi-btn");
+        if (b) { b.click(); } else { alert("Use the call button at the bottom right."); }
+      };
+    };
+  })(document, "script");
+</script>
+</body>
+</html>
