@@ -113,5 +113,11 @@
     };
   })(document, "script");
 </script>
+<script>
+/* Keep Riley's voice at a normal phone level */
+(function(){var V=0.45;function f(n){if(n&&n.tagName==="AUDIO"){n.volume=V;}}
+new MutationObserver(function(m){m.forEach(function(r){r.addedNodes.forEach(function(n){f(n);if(n.querySelectorAll){n.querySelectorAll("audio").forEach(f);}});});}).observe(document.documentElement,{childList:true,subtree:true});
+setInterval(function(){document.querySelectorAll("audio").forEach(function(a){if(a.volume!==V){a.volume=V;}});},1000);})();
+</script>
 </body>
 </html>
