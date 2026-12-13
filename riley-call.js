@@ -13,8 +13,8 @@
     matilda: "XrExE9yKIg1WjnnlVkGX"
   };
   var qs = new URLSearchParams(location.search);
-  var voiceName = (window.RILEY_VOICE || qs.get("voice") || "jessica").toLowerCase();
-  if (!VOICES[voiceName]) { voiceName = "jessica"; }
+  var voiceName = (window.RILEY_VOICE || qs.get("voice") || "sarah").toLowerCase();
+  if (!VOICES[voiceName]) { voiceName = "sarah"; }
   var PLAYBACK_VOLUME = 0.5;
 
   function log() { try { console.log.apply(console, ["[riley]"].concat([].slice.call(arguments))); } catch (e) {} }
