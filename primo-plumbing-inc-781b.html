@@ -86,32 +86,7 @@
   var VAPI_PUBLIC_KEY = window.VAPI_PUBLIC_KEY || "CHANGE_ME_VAPI_PUBLIC_KEY";
   var ASSISTANT_ID = "9dbebcaa-6f52-4056-8bbf-0ba20a9ac372";
   var VARS = {"business_name": "Primo Plumbing", "niche_label": "plumbing", "city": "Brighton", "state": "CO", "services": "leak and burst pipe repair, drain cleaning, water heater repair and replacement, tankless water heaters, sewer lines, fixtures and repiping", "service_area": "Brighton and the greater Denver area", "hours": "Monday to Friday, 8 AM to 5 PM", "emergency_policy": "not stated", "phone": "720-939-1319", "callback_minutes": "15", "availability_hint": "tomorrow morning, tomorrow afternoon or the next morning", "agency_name": "GlixLogic"};
-  (function (d, t) {
-    var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
-    g.src = "https://cdn.jsdelivr.net/gh/VapiAI/html-script-tag@latest/dist/assets/index.js";
-    g.defer = true; g.async = true; s.parentNode.insertBefore(g, s);
-    g.onload = function () {
-      var vapi = window.vapiSDK.run({
-        apiKey: VAPI_PUBLIC_KEY,
-        assistant: ASSISTANT_ID,
-        assistantOverrides: { variableValues: VARS },
-        config: { position: "bottom-right", idle: { title: "Talk to our receptionist", subtitle: "Demo for Primo Plumbing" } }
-      });
-      if (vapi && vapi.on) {
-        vapi.on("error", function (e) {
-          var info = "";
-          try { info = "status " + (e && e.status) + " " + JSON.stringify((e && (e.error || e.data)) || e); } catch (x) { info = String(e); }
-          console.log("[vapi-error] " + info);
-          var n = document.getElementById("callNote");
-          if (n) { n.textContent = "The call could not start just now. Please try again in a minute."; }
-        });
-      }
-      document.getElementById("talkBtn").onclick = function () {
-        var b = document.querySelector("#vapi-support-btn, .vapi-btn");
-        if (b) { b.click(); } else { alert("Use the call button at the bottom right."); }
-      };
-    };
-  })(document, "script");
 </script>
+<script src="/riley-call.js"></script>
 </body>
 </html>

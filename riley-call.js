@@ -23,7 +23,7 @@
   function buildOverrides() {
     var base = JSON.parse(JSON.stringify(window.VARS || {}));
     if (base.model) {
-      base.model.model = "gpt-4.1-mini";
+      // gpt-4.1-mini tested no faster (477-525ms vs ~474ms), so keep the page's model; cap reply length
       base.model.maxTokens = 150;
     }
     base.voice = {
