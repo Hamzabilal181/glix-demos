@@ -164,6 +164,7 @@
       ringStop();
       if (state === "calling") { show("live"); }
     });
+    v.on("call-start-progress", function (e) { if (e && (e.status === "completed" || e.status === "failed")) { log("progress", e.stage, e.status, Date.now() - clickedAt, "ms"); } });
     v.on("call-end", function () { log("call-end"); if (state !== "idle") { endLocal(); } });
     v.on("error", function (e) { if (state === "calling" || state === "live") { try { v.stop(); } catch (x) {} endLocal(failMessage(e)); } else { log("error (idle)", e); } });
     v.on("call-start-failed", function (e) { endLocal(failMessage(e)); });
@@ -171,6 +172,8 @@
 
   btn.onclick = function () {
     if (state === "calling" || state === "live") {
+      // ignore double clicks: a second press within 1.5s of calling is not a cancel
+      if (Date.now() - clickedAt < 1500) { return; }
       show("ending");
       ringStop();
       try { vapi && vapi.stop(); } catch (e) {}
@@ -193,7 +196,7 @@
       if (state !== "calling") { return; }
       if (!vapi) { vapi = new Vapi(window.VAPI_PUBLIC_KEY); wire(vapi); window.__rileyVapi = vapi; }
       try { vapi.setVolume && vapi.setVolume(PLAYBACK_VOLUME); } catch (e) {}
-      return vapi.start(window.ASSISTANT_ID, buildOverrides()).then(function (call) {
+      return vapi.start(window.ASSISTANT_ID, buildOverrides(), undefined, undefined, undefined, { clientSideNoiseCancellationEnabled: false }).then(function (call) {
         log("start resolved", call && call.id, Date.now() - clickedAt, "ms");
         if (!call && state === "calling") { endLocal("The call could not start just now. Please try again in a minute."); }
       });
